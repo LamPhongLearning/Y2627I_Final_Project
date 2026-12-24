@@ -1,0 +1,27 @@
+E04F000F  -- 0x00        SUB R0, R15, R15    ; R0 = 0
+E2801000  -- 0x04        ADD R1, R0, #0      ; R1 = dia chi mang
+E2802001  -- 0x08        ADD R2, R0, #1      ; R2 = gia tri dau
+E2803005  -- 0x0C        ADD R3, R0, #5      ; R3 = so phan tu
+E5812000  -- 0x10  FILL: STR R2, [R1, #0]    ; mang[i] = 1,3,5,7,9
+E2822002  -- 0x14        ADD R2, R2, #2      ; gia tri + 2
+E2811004  -- 0x18        ADD R1, R1, #4      ; sang o nho ke tiep
+E2533001  -- 0x1C        SUBS R3, R3, #1     ; dem lui, cap nhat co
+1AFFFFFA  -- 0x20        BNE FILL            ; lap khi Z = 0
+E2801000  -- 0x24        ADD R1, R0, #0      ; ve dau mang
+E2803005  -- 0x28        ADD R3, R0, #5      ; so phan tu
+E2804000  -- 0x2C        ADD R4, R0, #0      ; tong = 0
+E5915000  -- 0x30  SUM:  LDR R5, [R1, #0]    ; R5 = mang[i]
+E0844005  -- 0x34        ADD R4, R4, R5      ; cong don
+E2811004  -- 0x38        ADD R1, R1, #4      ; sang o nho ke tiep
+E2533001  -- 0x3C        SUBS R3, R3, #1     ; dem lui
+1AFFFFFA  -- 0x40        BNE SUM             ; lap khi Z = 0
+E0446002  -- 0x44        SUB R6, R4, R2      ; R6 = 25 - 11 = 14
+E0045006  -- 0x48        AND R5, R4, R6      ; R5 = 25 AND 14 = 8
+E3857040  -- 0x4C        ORR R7, R5, #64     ; R7 = 8 OR 64 = 72
+E1877004  -- 0x50        ORR R7, R7, R4      ; R7 = 72 OR 25 = 89
+E204200F  -- 0x54        AND R2, R4, #15     ; R2 = 25 AND 15 = 9
+E5807064  -- 0x58        STR R7, [R0, #100]  ; mem[100] = 89, ra LED
+E5903064  -- 0x5C        LDR R3, [R0, #100]  ; doc lai, R3 = 89
+EA000000  -- 0x60        B DONE              ; nhay qua lenh ke
+E2807000  -- 0x64        ADD R7, R0, #0      ; KHONG duoc chay
+EAFFFFFE  -- 0x68  DONE: B DONE              ; dung tai cho
