@@ -2,7 +2,7 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
--- Testbench chuc nang, tu kiem tra TUNG lenh cua memfile.dat (65 lenh + dung tai DONE).
+-- Testbench chuc nang, tu kiem tra TUNG lenh cua memfile.dat (65 lenh + dung tai KET_THUC).
 -- Clock chay lien tuc, ce luon bang 1. Canh len tai 10, 20, 30 ... ns.
 -- Lenh thu k (k = 1, 2, ...) nam trong [10k, 10k+10] ns, ghi ket qua tai canh len cuoi khoang.
 entity top_tb is
@@ -91,7 +91,7 @@ begin
         lenh_dp(16#04#, 0);
         lenh_dp(16#08#, 1);
         lenh_dp(16#0C#, 5);
-        for i in 0 to 4 loop                           -- FILL: ghi mang 1, 3, 5, 7, 9
+        for i in 0 to 4 loop                           -- GHI_MANG: ghi mang 1, 3, 5, 7, 9
             lenh_str(16#10#, 4 * i, 2 * i + 1);
             lenh_dp(16#14#, 2 * i + 3);
             lenh_dp(16#18#, 4 * i + 4);
@@ -101,7 +101,7 @@ begin
         lenh_dp(16#24#, 0);
         lenh_dp(16#28#, 5);
         lenh_dp(16#2C#, 0);
-        for i in 0 to 4 loop                           -- SUM: tong = 1, 4, 9, 16, 25
+        for i in 0 to 4 loop                           -- TINH_TONG: tong = 1, 4, 9, 16, 25
             lenh_ldr(16#30#, 4 * i, 2 * i + 1);
             lenh_dp(16#34#, (i + 1) * (i + 1));
             lenh_dp(16#38#, 4 * i + 4);
@@ -115,12 +115,12 @@ begin
         lenh_dp(16#54#, 9);                            -- AND tuc thi
         lenh_str(16#58#, 100, 89);
         lenh_ldr(16#5C#, 100, 89);
-        lenh_dp(16#60#, 16#68#);                       -- B DONE, bo qua lenh 0x64
+        lenh_dp(16#60#, 16#68#);                       -- B KET_THUC, bo qua lenh 0x64
         wait for 0 ns;                                 -- cho signal so_lenh cap nhat
         assert so_lenh = 65
             report "FAIL: sai so lenh" severity failure;
         for i in 1 to 3 loop
-            lenh_dp(16#68#, 16#68#);                   -- DONE: dung tai cho
+            lenh_dp(16#68#, 16#68#);                   -- KET_THUC: dung tai cho
         end loop;
 
         for r in 0 to 7 loop

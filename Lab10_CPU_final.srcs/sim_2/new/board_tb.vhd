@@ -43,7 +43,7 @@ begin
         kiem_tra("PC khi giu reset", 0);
         BTNC <= '0';
         wait for 1000 ns;                              -- 65 lenh x 10 ns = 650 ns
-        kiem_tra("PC dung tai DONE", 16#68#);
+        kiem_tra("PC dung tai KET_THUC", 16#68#);
         SW(7) <= '1'; wait for 100 ns;
         kiem_tra("Ket qua DMEM[100]", 89);
         SW(7) <= '0'; BTNR <= '1';
